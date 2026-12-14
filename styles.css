@@ -1,0 +1,1295 @@
+/* ==========================================================================
+   Conscious Medicine — EBO2 Meta Ads Landing Page
+   Brand Guideline: Garden (Version 16)
+   Font: Hanken Grotesk | Radius: 4px | Base: 4px
+   ========================================================================== */
+
+:root {
+  /* Official Garden Palette (Guideline 16) */
+  --denim: #2E5590;
+  --denim-dark: #234374;
+  --sage: #546E57;
+  --sage-tint: #E3E9DF;
+  --peony: #B23A5E;
+  --blush: #F6DDE3;
+  --clementine: #C8642E;
+  --apricot: #F4A261;
+  --apricot-tint: #FCEBDD;
+  --stone: #F3F1EC;
+  --ink: #1F2636;
+  --ink-muted: #525B6B;
+  --ink-subtle: #667080;
+  --white: #FFFFFF;
+  --border-light: #E2E0DA;
+  --border-stone: #DCD9D1;
+
+  /* Typography */
+  --font-sans: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Radii & Spacing (4px base, radius 4px on buttons, cards, photos) */
+  --radius: 4px;
+  --container-max: 1280px;
+  --section-pad-y: 96px;
+  --section-pad-y-mobile: 64px;
+  --gutter-desktop: 80px;
+  --gutter-mobile: 20px;
+
+  /* Transitions */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 18px;
+  line-height: 1.58;
+  font-weight: 400;
+  color: var(--ink);
+  background-color: var(--white);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 1000;
+  padding: 12px 16px;
+  background: var(--denim);
+  color: var(--white);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 16px;
+  top: 16px;
+  border-radius: var(--radius);
+}
+
+/* Container — Desktop 1440 with 80px margins & 1280 content column */
+.container {
+  width: 100%;
+  max-width: calc(var(--container-max) + (var(--gutter-desktop) * 2));
+  margin-inline: auto;
+  padding-inline: var(--gutter-desktop);
+}
+
+/* Surface Textures (Section 04: Paper grain on Stone; Mineral on Denim) */
+.surface-stone {
+  position: relative;
+  background-color: var(--stone);
+}
+
+.surface-stone::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+}
+
+.surface-stone>.container {
+  position: relative;
+  z-index: 1;
+}
+
+/* Typography Helpers */
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 16px;
+  font-size: 13px;
+  line-height: 1.58;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--denim);
+}
+
+.kicker--apricot {
+  color: var(--apricot);
+}
+
+.kicker--peony {
+  color: var(--peony);
+}
+
+.kicker--denim {
+  color: var(--denim);
+}
+
+.kicker-rule {
+  display: inline-block;
+  width: 24px;
+  height: 1.5px;
+  background-color: currentColor;
+  flex-shrink: 0;
+}
+
+.section-heading {
+  margin: 0;
+  font-size: 40px;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.body-text {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.58;
+  color: var(--ink-muted);
+}
+
+.body-s-text {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.58;
+  color: var(--ink-muted);
+}
+
+/* Buttons (Section 06: Radius 4px, no pills, SemiBold 16) */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 24px;
+  border-radius: var(--radius);
+  border: 1px solid transparent;
+  font-size: 16px;
+  line-height: 1.5;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.18s var(--ease), border-color 0.18s var(--ease), color 0.18s var(--ease), transform 0.14s var(--ease);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--apricot);
+  outline-offset: 2px;
+}
+
+.btn-primary {
+  background-color: var(--denim);
+  color: var(--white);
+}
+
+.btn-primary:hover {
+  background-color: var(--denim-dark);
+}
+
+/* Inverse button: white on denim bands only */
+.btn-inverse {
+  background-color: var(--white);
+  color: var(--ink);
+}
+
+.btn-inverse:hover {
+  background-color: var(--stone);
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.inline-call-link {
+  font-size: 15px;
+  line-height: 1.58;
+  text-decoration: none;
+  transition: opacity 0.18s var(--ease);
+}
+
+.inline-call-link--light {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.inline-call-link--light strong {
+  color: var(--white);
+  font-weight: 600;
+}
+
+.inline-call-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ==========================================================================
+   HEADER
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background-color: var(--white);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 76px;
+  gap: 24px;
+}
+
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  min-width: 140px;
+  padding-block: 8px;
+  text-decoration: none;
+}
+
+.brand-logo-img {
+  width: 150px;
+  height: auto;
+  display: block;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.header-phone {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink-muted);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.header-phone:hover {
+  color: var(--denim);
+}
+
+.header-cta {
+  padding: 10px 20px;
+  font-size: 15px;
+}
+
+/* ==========================================================================
+   SECTION 1: HERO (Denim Band + Apricot Accent)
+   ========================================================================== */
+.hero-section {
+  background-color: var(--denim);
+  color: var(--white);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 560px;
+}
+
+.hero-content-col {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 64px 56px 64px var(--gutter-desktop);
+  background-color: var(--denim);
+}
+
+/* Subtle mineral grain on denim band */
+.hero-content-col::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E");
+}
+
+.hero-content-inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: calc(var(--container-max) / 2 - 56px);
+}
+
+.hero-title {
+  margin: 0 0 20px;
+  font-size: 58px;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  font-weight: 500;
+  color: var(--white);
+}
+
+.hero-title-accent {
+  color: var(--apricot);
+}
+
+.hero-lead {
+  margin: 0 0 32px;
+  max-width: 460px;
+  font-size: 18px;
+  line-height: 1.58;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.hero-cta-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 20px;
+  margin-bottom: 24px;
+}
+
+.hero-note {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.58;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.hero-media-col {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: linear-gradient(90deg, #E1DFDA 0%, #EAE9E5 50%, #EFEEEA 100%);
+  overflow: hidden;
+}
+
+.hero-picture {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-photo {
+  width: auto;
+  max-width: 100%;
+  height: 100%;
+  max-height: 560px;
+  object-fit: contain;
+  object-position: bottom center;
+}
+
+/* ==========================================================================
+   SECTION 2: YOUR CONSULT (White Surface + Peony Kicker)
+   ========================================================================== */
+.consult-section {
+  background-color: var(--white);
+  padding-block: 56px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.consult-grid {
+  display: grid;
+  grid-template-columns: minmax(260px, 380px) minmax(0, 1fr);
+  gap: 24px 64px;
+  align-items: center;
+}
+
+.consult-identity .kicker {
+  margin-bottom: 8px;
+}
+
+.consult-name {
+  margin: 0;
+  font-size: 30px;
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.consult-bio .body-text {
+  max-width: 640px;
+}
+
+/* ==========================================================================
+   SECTION 3: WHAT EBO2 STANDS FOR (Stone Surface + Clementine Rules)
+   ========================================================================== */
+.stands-section {
+  padding-block: var(--section-pad-y);
+}
+
+.stands-header {
+  max-width: 620px;
+  margin-inline: auto;
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.stands-header .section-heading {
+  margin-bottom: 16px;
+}
+
+.section-lead {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.58;
+  color: var(--ink-muted);
+}
+
+.stands-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.definition-card {
+  background-color: var(--white);
+  border: 1px solid var(--border-stone);
+  border-radius: var(--radius);
+  padding: 28px;
+}
+
+.card-rule {
+  display: block;
+  width: 24px;
+  height: 2px;
+  margin-bottom: 18px;
+}
+
+.card-rule--clementine {
+  background-color: var(--clementine);
+}
+
+.card-title {
+  margin: 0 0 6px;
+  font-size: 20px;
+  line-height: 1.4;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.card-subtitle {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.58;
+  color: var(--ink-subtle);
+}
+
+/* ==========================================================================
+   SECTION 4: IN THE ROOM / MONITORED SESSIONS (White Surface)
+   ========================================================================== */
+.room-section {
+  background-color: var(--white);
+  padding-block: var(--section-pad-y);
+}
+
+.room-grid {
+  display: grid;
+  grid-template-columns: minmax(220px, 280px) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+
+.room-copy .kicker {
+  margin-bottom: 10px;
+}
+
+.room-heading {
+  margin-bottom: 14px;
+}
+
+.room-figure {
+  margin: 0;
+}
+
+.room-photo-wrap {
+  border-radius: var(--radius);
+  overflow: hidden;
+  background-color: var(--stone);
+  aspect-ratio: 4 / 3;
+}
+
+.room-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.room-photo--prep {
+  object-position: center 22%;
+}
+
+.room-caption {
+  margin-top: 12px;
+  font-size: 13px;
+  line-height: 1.58;
+  color: var(--ink-subtle);
+}
+
+/* ==========================================================================
+   SECTION 5: HOW IT WORKS / PROTOCOL (Stone Surface + Peony Numerals + Denim Card)
+   ========================================================================== */
+.protocol-section {
+  padding-block: var(--section-pad-y);
+}
+
+.protocol-section .kicker {
+  margin-bottom: 10px;
+}
+
+.protocol-heading {
+  margin-bottom: 44px;
+}
+
+.protocol-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 56px;
+  align-items: start;
+}
+
+.protocol-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px solid var(--border-stone);
+}
+
+.protocol-step {
+  display: grid;
+  grid-template-columns: 56px minmax(180px, 230px) minmax(0, 1fr);
+  gap: 12px 24px;
+  align-items: baseline;
+  padding-block: 28px;
+  border-top: 1px solid var(--border-stone);
+}
+
+.step-num {
+  font-size: 30px;
+  line-height: 1.18;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--peony);
+  font-variant-numeric: tabular-nums;
+}
+
+.step-title {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.4;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.step-desc {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.58;
+  color: var(--ink-muted);
+}
+
+.protocol-cta-card {
+  position: sticky;
+  top: 104px;
+  background-color: var(--denim);
+  color: var(--white);
+  border-radius: var(--radius);
+  padding: 36px 32px;
+}
+
+.protocol-card-title {
+  margin: 0 0 12px;
+  font-size: 24px;
+  line-height: 1.24;
+  letter-spacing: -0.01em;
+  font-weight: 500;
+  color: var(--white);
+}
+
+.protocol-card-copy {
+  margin: 0 0 24px;
+  font-size: 15px;
+  line-height: 1.58;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.protocol-card-phone {
+  display: block;
+  margin-top: 16px;
+  text-align: center;
+}
+
+/* ==========================================================================
+   SECTION 6: STRAIGHT ANSWERS / FAQ (Sage Tint + Peony Botanical Edge)
+   ========================================================================== */
+.faq-section {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--sage-tint);
+  padding-block: var(--section-pad-y);
+}
+
+.faq-container {
+  position: relative;
+  z-index: 1;
+}
+
+.faq-peony-ornament {
+  position: absolute;
+  right: -20px;
+  bottom: -24px;
+  width: 240px;
+  height: auto;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.faq-heading {
+  margin-bottom: 36px;
+}
+
+.faq-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.faq-card {
+  background-color: var(--white);
+  border-radius: var(--radius);
+  padding: 28px;
+}
+
+.faq-question {
+  margin: 0 0 10px;
+  font-size: 20px;
+  line-height: 1.4;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.faq-answer {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.58;
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   SECTION 7: FINAL CTA BAND (Denim + Flower of Life Corner Lattice)
+   ========================================================================== */
+.final-cta-section {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--denim);
+  color: var(--white);
+  padding-block: var(--section-pad-y);
+  text-align: center;
+}
+
+.final-cta-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='m2'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m2)'/%3E%3C/svg%3E");
+}
+
+.cta-lattice {
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  pointer-events: none;
+}
+
+.cta-lattice--left {
+  top: -28px;
+  left: -28px;
+}
+
+.cta-lattice--right {
+  bottom: -28px;
+  right: -28px;
+}
+
+.final-cta-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 720px;
+}
+
+.final-cta-title {
+  margin: 0 0 16px;
+  font-size: 52px;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  font-weight: 500;
+  color: var(--white);
+}
+
+.final-cta-copy {
+  margin: 0 auto 32px;
+  max-width: 560px;
+  font-size: 18px;
+  line-height: 1.58;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.final-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 16px 20px;
+}
+
+/* ==========================================================================
+   SECTION 8: FOOTER
+   ========================================================================== */
+.site-footer {
+  background-color: var(--white);
+  padding-block: 40px 48px;
+}
+
+.footer-disclaimer {
+  margin: 0 0 16px;
+  font-size: 13px;
+  line-height: 1.58;
+  color: var(--ink-subtle);
+}
+
+.footer-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  font-size: 13px;
+  line-height: 1.58;
+  color: var(--ink-subtle);
+}
+
+.footer-link {
+  color: var(--ink);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.footer-link:hover {
+  color: var(--denim);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ==========================================================================
+   MODALS (Booking & Legal)
+   ========================================================================== */
+.modal-backdrop[hidden] {
+  display: none;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background-color: rgba(31, 38, 54, 0.62);
+  backdrop-filter: blur(2px);
+}
+
+.modal-dialog {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  background-color: var(--white);
+  border-radius: var(--radius);
+  padding: 36px 32px;
+  box-shadow: 0 24px 60px rgba(31, 38, 54, 0.24);
+}
+
+.modal-dialog--narrow {
+  max-width: 600px;
+}
+
+.modal-close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius);
+  background: var(--white);
+  color: var(--ink-muted);
+  cursor: pointer;
+}
+
+.modal-close:hover {
+  color: var(--ink);
+  background-color: var(--stone);
+}
+
+.modal-kicker {
+  margin-bottom: 8px;
+}
+
+.modal-title {
+  margin: 0 0 10px;
+  font-size: 30px;
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+  font-weight: 500;
+  color: var(--ink);
+  padding-right: 36px;
+}
+
+.modal-subtitle {
+  margin: 0 0 24px;
+  font-size: 15px;
+  line-height: 1.58;
+  color: var(--ink-muted);
+}
+
+.booking-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-field label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border-stone);
+  border-radius: var(--radius);
+  background-color: var(--white);
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+  outline: none;
+  border-color: var(--denim);
+  box-shadow: 0 0 0 3px rgba(46, 85, 144, 0.15);
+}
+
+.form-field input.is-invalid,
+.form-consent input.is-invalid {
+  border-color: var(--peony);
+}
+
+.field-error {
+  min-height: 16px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--peony);
+}
+
+.field-error:empty {
+  display: none;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-muted);
+  cursor: pointer;
+}
+
+.checkbox-label input[type="checkbox"] {
+  margin-top: 3px;
+  width: 16px;
+  height: 16px;
+  accent-color: var(--denim);
+  flex-shrink: 0;
+}
+
+.form-actions {
+  margin-top: 4px;
+}
+
+.form-alt-call {
+  margin: 12px 0 0;
+  text-align: center;
+  font-size: 13px;
+  color: var(--ink-subtle);
+}
+
+.form-alt-call a {
+  color: var(--denim);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.form-alt-call a:hover {
+  text-decoration: underline;
+}
+
+/* Success View */
+.success-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius);
+  background-color: var(--sage-tint);
+  color: var(--sage);
+  margin-bottom: 16px;
+}
+
+.success-next-steps {
+  background-color: var(--stone);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  margin-bottom: 24px;
+}
+
+.success-step-heading {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.success-next-steps ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 15px;
+  line-height: 1.58;
+  color: var(--ink-muted);
+}
+
+.success-next-steps li+li {
+  margin-top: 6px;
+}
+
+/* Legal Modal */
+.legal-body {
+  font-size: 15px;
+  line-height: 1.58;
+  color: var(--ink-muted);
+  margin-bottom: 24px;
+}
+
+.legal-body h3 {
+  margin: 18px 0 6px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.legal-body p {
+  margin: 0 0 12px;
+}
+
+.legal-footer-btn {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Subtle Scroll Reveal (respects reduced motion) */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.48s var(--ease), transform 0.48s var(--ease);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+@media (max-width: 1120px) {
+  .container {
+    padding-inline: 40px;
+  }
+
+  .hero-content-col {
+    padding: 56px 40px;
+  }
+
+  .hero-title {
+    font-size: 48px;
+  }
+
+  .room-grid {
+    grid-template-columns: 240px 1fr 1fr;
+    gap: 24px;
+  }
+
+  .protocol-layout {
+    grid-template-columns: minmax(0, 1fr) 310px;
+    gap: 36px;
+  }
+
+  .protocol-step {
+    grid-template-columns: 44px minmax(150px, 190px) minmax(0, 1fr);
+    gap: 12px 16px;
+  }
+}
+
+@media (max-width: 900px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .hero-content-col {
+    justify-content: flex-start;
+    padding: 48px 40px;
+  }
+
+  .hero-content-inner {
+    max-width: 600px;
+  }
+
+  .hero-media-col {
+    padding-top: 24px;
+  }
+
+  .hero-photo {
+    width: min(100%, 420px);
+    height: auto;
+    max-height: none;
+  }
+
+  .consult-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .stands-cards,
+  .faq-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .room-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .protocol-layout {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .protocol-cta-card {
+    position: static;
+  }
+}
+
+@media (max-width: 700px) {
+
+  /* Brand Guideline 03 & Page 2 Mobile Layout: 20px margins, 64px section padding, 38px display mobile */
+  .container {
+    padding-inline: var(--gutter-mobile);
+  }
+
+  .header-inner {
+    min-height: 64px;
+  }
+
+  /* Match Page 2 mobile header: logo left, phone right */
+  .header-cta {
+    display: none;
+  }
+
+  .brand-logo-img {
+    width: 140px;
+    height: auto;
+  }
+
+  .hero-content-col {
+    padding: 40px var(--gutter-mobile) 44px;
+  }
+
+  .hero-title {
+    font-size: 38px;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+  }
+
+  .hero-lead {
+    font-size: 16px;
+  }
+
+  .hero-cta-group {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .hero-cta-group .btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  .hero-media-col {
+    padding-top: 0;
+  }
+
+  .hero-photo {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+  }
+
+  .room-figure:first-of-type .room-photo-wrap {
+    aspect-ratio: 350 / 268;
+  }
+
+  .consult-section {
+    padding-block: 44px;
+  }
+
+  .stands-section,
+  .room-section,
+  .protocol-section,
+  .faq-section,
+  .final-cta-section {
+    padding-block: var(--section-pad-y-mobile);
+  }
+
+  .stands-header {
+    text-align: left;
+    margin-bottom: 32px;
+  }
+
+  .section-heading {
+    font-size: 32px;
+  }
+
+  .protocol-heading {
+    margin-bottom: 28px;
+  }
+
+  .protocol-step {
+    grid-template-columns: 1fr;
+    gap: 6px;
+    padding-block: 22px;
+  }
+
+  .step-num {
+    font-size: 26px;
+  }
+
+  .protocol-cta-card {
+    padding: 28px 20px;
+  }
+
+  .faq-peony-ornament {
+    width: 170px;
+    right: -28px;
+    bottom: -24px;
+    opacity: 0.45;
+  }
+
+  .final-cta-title {
+    font-size: 36px;
+    line-height: 1.1;
+  }
+
+  .final-cta-actions {
+    flex-direction: column;
+  }
+
+  .final-cta-actions .btn {
+    width: 100%;
+  }
+
+  .cta-lattice {
+    width: 150px;
+    height: 150px;
+  }
+
+  .modal-dialog {
+    padding: 28px 20px;
+  }
+
+  .form-row-2 {
+    grid-template-columns: 1fr;
+  }
+}
