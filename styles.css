@@ -643,7 +643,7 @@ a {
 }
 
 .diagram-legend .kicker {
-  margin-bottom: 18px;
+  margin-bottom: 22px;
 }
 
 .diagram-list {
@@ -652,13 +652,13 @@ a {
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 20px;
 }
 
 .diagram-item {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 16px;
 }
 
 .diagram-badge {
@@ -682,7 +682,7 @@ a {
 }
 
 .diagram-footnote {
-  margin: 20px 0 0;
+  margin: 26px 0 0;
   font-size: 13.5px;
   font-style: italic;
   color: var(--ink-subtle);
@@ -815,7 +815,7 @@ a {
 }
 
 .eligibility-list li + li {
-  margin-top: 4px;
+  margin-top: 8px;
 }
 
 .eligibility-card-copy {
@@ -845,6 +845,9 @@ a {
 }
 
 .next-step-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
   background-color: var(--stone-soft);
   border: 1px solid var(--border-stone);
   border-radius: var(--radius-card);
@@ -852,22 +855,22 @@ a {
 }
 
 .step-icon-box {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  justify-content: center;
-  width: 64px;
-  height: 52px;
-  padding: 6px;
-  border-radius: var(--radius);
-  background-color: var(--white);
-  border: 1px solid var(--border-stone);
-  margin-bottom: 22px;
+  justify-content: flex-start;
+  width: 72px;
+  height: 56px;
+  margin: 0 0 22px -4px;
+  padding: 0;
+  background: transparent;
+  border: none;
 }
 
 .step-icon-img {
   width: 100%;
   height: 100%;
   object-fit: contain;
+  object-position: left center;
   display: block;
 }
 
@@ -1542,7 +1545,7 @@ a {
   }
 
   .diagram-list {
-    gap: 10px;
+    gap: 14px;
   }
 
   .diagram-label {
@@ -1579,6 +1582,12 @@ a {
   .eligibility-card,
   .next-step-card {
     padding: 22px 18px;
+  }
+
+  .step-icon-box {
+    width: 64px;
+    height: 50px;
+    margin-bottom: 16px;
   }
 
   .text-action-link {
