@@ -5,9 +5,10 @@
    ========================================================================== */
 
 :root {
-  /* Official Garden Palette (Guideline 16) */
+  /* Official Garden Palette */
   --denim: #2E5590;
   --denim-dark: #234374;
+  --denim-card: #24467A;
   --sage: #546E57;
   --sage-tint: #E3E9DF;
   --peony: #B23A5E;
@@ -16,6 +17,7 @@
   --apricot: #F4A261;
   --apricot-tint: #FCEBDD;
   --stone: #F3F1EC;
+  --stone-soft: #F7F6F2;
   --ink: #1F2636;
   --ink-muted: #525B6B;
   --ink-subtle: #667080;
@@ -26,12 +28,12 @@
   /* Typography */
   --font-sans: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
-  /* Radii & Spacing (4px base, radius 4px on buttons, cards, photos) */
+  /* Radii & Spacing */
   --radius: 4px;
-  --container-max: 1280px;
-  --section-pad-y: 96px;
-  --section-pad-y-mobile: 64px;
-  --gutter-desktop: 80px;
+  --container-max: 1180px;
+  --section-pad-y: 88px;
+  --section-pad-y-mobile: 56px;
+  --gutter-desktop: 64px;
   --gutter-mobile: 20px;
 
   /* Transitions */
@@ -54,7 +56,7 @@ html {
 body {
   margin: 0;
   font-family: var(--font-sans);
-  font-size: 18px;
+  font-size: 16px;
   line-height: 1.58;
   font-weight: 400;
   color: var(--ink);
@@ -95,7 +97,7 @@ a {
   border-radius: var(--radius);
 }
 
-/* Container — Desktop 1440 with 80px margins & 1280 content column */
+/* Container */
 .container {
   width: 100%;
   max-width: calc(var(--container-max) + (var(--gutter-desktop) * 2));
@@ -103,10 +105,10 @@ a {
   padding-inline: var(--gutter-desktop);
 }
 
-/* Surface Textures (Section 04: Paper grain on Stone; Mineral on Denim) */
+/* Surface Texture (Stone) */
 .surface-stone {
   position: relative;
-  background-color: var(--stone);
+  background-color: var(--stone-soft);
 }
 
 .surface-stone::before {
@@ -114,83 +116,69 @@ a {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  opacity: 0.045;
+  opacity: 0.035;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
 }
 
-.surface-stone>.container {
+.surface-stone > .container {
   position: relative;
   z-index: 1;
 }
 
 /* Typography Helpers */
 .kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  margin: 0 0 16px;
-  font-size: 13px;
-  line-height: 1.58;
+  margin: 0 0 12px;
+  font-size: 12px;
+  line-height: 1.4;
   font-weight: 600;
-  letter-spacing: 0.07em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--denim);
+  color: var(--ink-subtle);
 }
 
-.kicker--apricot {
-  color: var(--apricot);
+.kicker--hero {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.kicker--muted {
+  color: var(--ink-subtle);
 }
 
 .kicker--peony {
   color: var(--peony);
 }
 
-.kicker--denim {
-  color: var(--denim);
-}
-
-.kicker-rule {
-  display: inline-block;
-  width: 24px;
-  height: 1.5px;
-  background-color: currentColor;
-  flex-shrink: 0;
+.kicker--sage-light {
+  color: rgba(255, 255, 255, 0.72);
 }
 
 .section-heading {
   margin: 0;
-  font-size: 40px;
-  line-height: 1.12;
-  letter-spacing: -0.015em;
-  font-weight: 500;
+  font-size: 38px;
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+  font-weight: 600;
   color: var(--ink);
 }
 
 .body-text {
   margin: 0;
-  font-size: 18px;
-  line-height: 1.58;
+  font-size: 16px;
+  line-height: 1.6;
   color: var(--ink-muted);
 }
 
-.body-s-text {
-  margin: 0;
-  font-size: 15px;
-  line-height: 1.58;
-  color: var(--ink-muted);
-}
-
-/* Buttons (Section 06: Radius 4px, no pills, SemiBold 16) */
+/* Buttons */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 13px 24px;
+  padding: 13px 22px;
   border-radius: var(--radius);
   border: 1px solid transparent;
-  font-size: 16px;
-  line-height: 1.5;
+  font-size: 15px;
+  line-height: 1.4;
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
@@ -215,7 +203,6 @@ a {
   background-color: var(--denim-dark);
 }
 
-/* Inverse button: white on denim bands only */
 .btn-inverse {
   background-color: var(--white);
   color: var(--ink);
@@ -225,29 +212,19 @@ a {
   background-color: var(--stone);
 }
 
+.btn-outline-light {
+  background-color: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.32);
+  color: var(--white);
+}
+
+.btn-outline-light:hover {
+  background-color: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.52);
+}
+
 .btn-block {
   width: 100%;
-}
-
-.inline-call-link {
-  font-size: 15px;
-  line-height: 1.58;
-  text-decoration: none;
-  transition: opacity 0.18s var(--ease);
-}
-
-.inline-call-link--light {
-  color: rgba(255, 255, 255, 0.9);
-}
-
-.inline-call-link--light strong {
-  color: var(--white);
-  font-weight: 600;
-}
-
-.inline-call-link:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
 }
 
 /* ==========================================================================
@@ -265,34 +242,47 @@ a {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 76px;
+  min-height: 72px;
   gap: 24px;
 }
 
 .brand-logo {
   display: inline-flex;
   align-items: center;
-  min-width: 140px;
-  padding-block: 8px;
+  padding-block: 6px;
   text-decoration: none;
+  flex-shrink: 0;
 }
 
 .brand-logo-img {
-  width: 150px;
+  width: 144px;
   height: auto;
   display: block;
 }
 
-.header-actions {
+.header-nav {
   display: flex;
   align-items: center;
   gap: 24px;
 }
 
-.header-phone {
-  font-size: 15px;
+.header-nav-link {
+  font-size: 14px;
   font-weight: 500;
   color: var(--ink-muted);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.16s var(--ease);
+}
+
+.header-nav-link:hover {
+  color: var(--denim);
+}
+
+.header-phone {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
   text-decoration: none;
   white-space: nowrap;
 }
@@ -302,35 +292,23 @@ a {
 }
 
 .header-cta {
-  padding: 10px 20px;
-  font-size: 15px;
+  padding: 10px 18px;
+  font-size: 14px;
+  white-space: nowrap;
 }
 
 /* ==========================================================================
-   SECTION 1: HERO (Denim Band + Apricot Accent)
+   SECTION 1: HERO (Denim Band)
    ========================================================================== */
 .hero-section {
+  position: relative;
   background-color: var(--denim);
   color: var(--white);
+  padding-block: 68px 76px;
+  overflow: hidden;
 }
 
-.hero-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  min-height: 560px;
-}
-
-.hero-content-col {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  padding: 64px 56px 64px var(--gutter-desktop);
-  background-color: var(--denim);
-}
-
-/* Subtle mineral grain on denim band */
-.hero-content-col::before {
+.hero-section::before {
   content: '';
   position: absolute;
   inset: 0;
@@ -339,374 +317,579 @@ a {
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E");
 }
 
-.hero-content-inner {
+.hero-container {
   position: relative;
   z-index: 1;
-  width: 100%;
-  max-width: calc(var(--container-max) / 2 - 56px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
+  gap: 56px;
+  align-items: center;
 }
 
 .hero-title {
-  margin: 0 0 20px;
-  font-size: 58px;
-  line-height: 1.04;
-  letter-spacing: -0.02em;
-  font-weight: 500;
+  margin: 0 0 18px;
+  font-size: 50px;
+  line-height: 1.08;
+  letter-spacing: -0.022em;
+  font-weight: 600;
   color: var(--white);
 }
 
-.hero-title-accent {
-  color: var(--apricot);
+.hero-subhead {
+  margin: 0 0 12px;
+  font-size: 19px;
+  line-height: 1.45;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.96);
 }
 
 .hero-lead {
-  margin: 0 0 32px;
-  max-width: 460px;
-  font-size: 18px;
-  line-height: 1.58;
-  color: rgba(255, 255, 255, 0.88);
+  margin: 0 0 28px;
+  max-width: 520px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.82);
 }
 
 .hero-cta-group {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 16px 20px;
-  margin-bottom: 24px;
+  gap: 12px;
+  margin-bottom: 16px;
 }
 
 .hero-note {
   margin: 0;
   font-size: 13px;
-  line-height: 1.58;
-  color: rgba(255, 255, 255, 0.78);
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.72);
 }
 
-.hero-media-col {
-  position: relative;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  background: linear-gradient(90deg, #E1DFDA 0%, #EAE9E5 50%, #EFEEEA 100%);
+/* Hero Treatment Card */
+.hero-card {
+  background-color: var(--denim-card);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 18px 44px rgba(16, 33, 62, 0.24);
+}
+
+.hero-card-media {
+  background-color: #E7E6E2;
+  aspect-ratio: 536 / 411;
   overflow: hidden;
 }
 
-.hero-picture {
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
+.hero-card-img {
   width: 100%;
   height: 100%;
+  object-fit: cover;
+  object-position: center;
 }
 
-.hero-photo {
-  width: auto;
-  max-width: 100%;
-  height: 100%;
-  max-height: 560px;
-  object-fit: contain;
-  object-position: bottom center;
+.hero-card-footer {
+  padding: 16px 20px 18px;
 }
 
-/* ==========================================================================
-   SECTION 2: YOUR CONSULT (White Surface + Peony Kicker)
-   ========================================================================== */
-.consult-section {
-  background-color: var(--white);
-  padding-block: 56px;
-  border-bottom: 1px solid var(--border-light);
-}
-
-.consult-grid {
-  display: grid;
-  grid-template-columns: minmax(260px, 380px) minmax(0, 1fr);
-  gap: 24px 64px;
-  align-items: center;
-}
-
-.consult-identity .kicker {
-  margin-bottom: 8px;
-}
-
-.consult-name {
-  margin: 0;
-  font-size: 30px;
-  line-height: 1.18;
-  letter-spacing: -0.01em;
+.hero-card-label {
+  margin: 0 0 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 12.5px;
   font-weight: 500;
-  color: var(--ink);
+  color: rgba(255, 255, 255, 0.75);
 }
 
-.consult-bio .body-text {
-  max-width: 640px;
+.hero-card-doctor {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.hero-doctor-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center top;
+  background-color: #E7E6E2;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  flex-shrink: 0;
+}
+
+.hero-doctor-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.hero-doctor-role {
+  font-size: 12px;
+  line-height: 1.3;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.hero-doctor-name {
+  font-size: 14px;
+  line-height: 1.3;
+  font-weight: 600;
+  color: var(--white);
 }
 
 /* ==========================================================================
-   SECTION 3: WHAT EBO2 STANDS FOR (Stone Surface + Clementine Rules)
+   SECTION 2: HOW EBO2 WORKS (White Surface)
    ========================================================================== */
-.stands-section {
+.how-section {
+  background-color: var(--white);
   padding-block: var(--section-pad-y);
 }
 
-.stands-header {
-  max-width: 620px;
-  margin-inline: auto;
-  text-align: center;
-  margin-bottom: 48px;
+.how-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: 64px;
+  align-items: start;
 }
 
-.stands-header .section-heading {
+.how-heading {
   margin-bottom: 16px;
 }
 
-.section-lead {
+.how-lead {
+  margin-bottom: 28px;
+}
+
+.glossary-list {
   margin: 0;
-  font-size: 18px;
-  line-height: 1.58;
+  border-top: 1px solid var(--border-light);
+}
+
+.glossary-row {
+  display: grid;
+  grid-template-columns: 152px minmax(0, 1fr);
+  gap: 16px;
+  padding-block: 11px;
+  border-bottom: 1px solid var(--border-light);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.glossary-term {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.glossary-def {
+  margin: 0;
   color: var(--ink-muted);
 }
 
-.stands-cards {
+/* Session 01-05 Steps */
+.session-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--border-light);
+}
+
+.session-step {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  gap: 18px;
+  align-items: baseline;
+  padding-block: 18px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.session-step-num {
+  font-size: 22px;
+  line-height: 1.2;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: #8892A2;
+  font-variant-numeric: tabular-nums;
+}
+
+.session-step-title {
+  margin: 0 0 4px;
+  font-size: 17px;
+  line-height: 1.35;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.session-step-desc {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ink-muted);
+}
+
+.consult-callout {
+  margin-top: 20px;
+  padding: 14px 18px;
+  background-color: var(--stone-soft);
+  border-left: 3px solid var(--peony);
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+.consult-callout p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+
+/* Protocol Components Diagram Card */
+.protocol-diagram-card {
+  margin-top: 56px;
+  background-color: var(--stone);
+  border: 1px solid var(--border-stone);
+  border-radius: var(--radius);
+  padding: 36px 40px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.85fr);
+  gap: 40px;
+  align-items: center;
+}
+
+.diagram-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.protocol-diagram-img {
+  width: 100%;
+  max-width: 620px;
+  height: auto;
+  display: block;
+}
+
+.diagram-legend .kicker {
+  margin-bottom: 16px;
+}
+
+.diagram-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.diagram-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.diagram-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: var(--denim);
+  color: var(--white);
+  font-size: 11.5px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.diagram-label {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.diagram-footnote {
+  margin: 18px 0 0;
+  font-size: 12.5px;
+  font-style: italic;
+  color: var(--ink-subtle);
+}
+
+/* ==========================================================================
+   SECTION 3: WHO YOU'LL SEE (Stone Surface)
+   ========================================================================== */
+.physician-section {
+  padding-block: var(--section-pad-y);
+  border-top: 1px solid var(--border-light);
+}
+
+.physician-grid {
+  display: grid;
+  grid-template-columns: minmax(280px, 420px) minmax(0, 1fr);
+  gap: 64px;
+  align-items: center;
+}
+
+.physician-photo-wrap {
+  border-radius: var(--radius);
+  overflow: hidden;
+  background-color: #E7E6E2;
+  border: 1px solid var(--border-stone);
+}
+
+.physician-photo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 480 / 560;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.physician-heading {
+  margin-bottom: 18px;
+}
+
+.physician-bio {
+  margin-bottom: 28px;
+  max-width: 580px;
+}
+
+.physician-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.team-mini-card {
+  background-color: var(--white);
+  border: 1px solid var(--border-stone);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+}
+
+.mini-card-title {
+  margin: 0 0 6px;
+  font-size: 15px;
+  line-height: 1.4;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.mini-card-desc {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   SECTION 4: IS IT RIGHT FOR ME? (Dark Sage Surface)
+   ========================================================================== */
+.eligibility-section {
+  background-color: var(--sage);
+  color: var(--white);
+  padding-block: var(--section-pad-y);
+}
+
+.eligibility-grid {
+  display: grid;
+  grid-template-columns: minmax(240px, 380px) minmax(0, 1fr);
+  gap: 64px;
+  align-items: center;
+}
+
+.eligibility-heading {
+  color: var(--white);
+  margin-bottom: 12px;
+}
+
+.eligibility-subtitle {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.eligibility-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.eligibility-card {
+  background-color: var(--white);
+  color: var(--ink);
+  border-radius: var(--radius);
+  padding: 26px 28px;
+}
+
+.eligibility-card-kicker {
+  margin-bottom: 8px;
+}
+
+.eligibility-card-title {
+  margin: 0 0 10px;
+  font-size: 16px;
+  line-height: 1.45;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.eligibility-list {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--ink-muted);
+}
+
+.eligibility-list li + li {
+  margin-top: 2px;
+}
+
+.eligibility-card-copy {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   SECTION 5: YOUR NEXT STEPS (White Surface)
+   ========================================================================== */
+.next-steps-section {
+  background-color: var(--white);
+  padding-block: var(--section-pad-y);
+}
+
+.next-steps-heading {
+  margin-bottom: 36px;
+}
+
+.next-steps-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
+  margin-bottom: 28px;
 }
 
-.definition-card {
-  background-color: var(--white);
+.next-step-card {
+  background-color: var(--stone-soft);
   border: 1px solid var(--border-stone);
   border-radius: var(--radius);
   padding: 28px;
 }
 
-.card-rule {
-  display: block;
-  width: 24px;
-  height: 2px;
-  margin-bottom: 18px;
-}
-
-.card-rule--clementine {
-  background-color: var(--clementine);
-}
-
-.card-title {
-  margin: 0 0 6px;
-  font-size: 20px;
-  line-height: 1.4;
-  font-weight: 500;
-  color: var(--ink);
-}
-
-.card-subtitle {
-  margin: 0;
-  font-size: 15px;
-  line-height: 1.58;
-  color: var(--ink-subtle);
-}
-
-/* ==========================================================================
-   SECTION 4: IN THE ROOM / MONITORED SESSIONS (White Surface)
-   ========================================================================== */
-.room-section {
-  background-color: var(--white);
-  padding-block: var(--section-pad-y);
-}
-
-.room-grid {
-  display: grid;
-  grid-template-columns: minmax(220px, 280px) minmax(0, 1fr) minmax(0, 1fr);
-  gap: 32px;
-  align-items: start;
-}
-
-.room-copy .kicker {
-  margin-bottom: 10px;
-}
-
-.room-heading {
-  margin-bottom: 14px;
-}
-
-.room-figure {
-  margin: 0;
-}
-
-.room-photo-wrap {
+.step-icon-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 52px;
+  padding: 6px;
   border-radius: var(--radius);
-  overflow: hidden;
-  background-color: var(--stone);
-  aspect-ratio: 4 / 3;
+  background-color: var(--white);
+  border: 1px solid var(--border-stone);
+  margin-bottom: 20px;
 }
 
-.room-photo {
+.step-icon-img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  display: block;
 }
 
-.room-photo--prep {
-  object-position: center 22%;
-}
-
-.room-caption {
-  margin-top: 12px;
-  font-size: 13px;
-  line-height: 1.58;
-  color: var(--ink-subtle);
-}
-
-/* ==========================================================================
-   SECTION 5: HOW IT WORKS / PROTOCOL (Stone Surface + Peony Numerals + Denim Card)
-   ========================================================================== */
-.protocol-section {
-  padding-block: var(--section-pad-y);
-}
-
-.protocol-section .kicker {
-  margin-bottom: 10px;
-}
-
-.protocol-heading {
-  margin-bottom: 44px;
-}
-
-.protocol-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 360px;
-  gap: 56px;
-  align-items: start;
-}
-
-.protocol-steps {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  border-bottom: 1px solid var(--border-stone);
-}
-
-.protocol-step {
-  display: grid;
-  grid-template-columns: 56px minmax(180px, 230px) minmax(0, 1fr);
-  gap: 12px 24px;
-  align-items: baseline;
-  padding-block: 28px;
-  border-top: 1px solid var(--border-stone);
-}
-
-.step-num {
-  font-size: 30px;
-  line-height: 1.18;
+.next-step-num {
+  margin: 0 0 8px;
+  font-size: 28px;
+  line-height: 1.1;
   font-weight: 500;
-  letter-spacing: -0.01em;
-  color: var(--peony);
+  color: #7D8696;
   font-variant-numeric: tabular-nums;
 }
 
-.step-title {
-  margin: 0;
-  font-size: 20px;
-  line-height: 1.4;
-  font-weight: 500;
+.next-step-title {
+  margin: 0 0 4px;
+  font-size: 18px;
+  line-height: 1.35;
+  font-weight: 600;
   color: var(--ink);
 }
 
-.step-desc {
+.next-step-meta {
+  margin: 0 0 14px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ink-subtle);
+}
+
+.next-step-desc {
   margin: 0;
   font-size: 15px;
   line-height: 1.58;
   color: var(--ink-muted);
 }
 
-.protocol-cta-card {
-  position: sticky;
-  top: 104px;
-  background-color: var(--denim);
-  color: var(--white);
-  border-radius: var(--radius);
-  padding: 36px 32px;
-}
-
-.protocol-card-title {
-  margin: 0 0 12px;
-  font-size: 24px;
-  line-height: 1.24;
-  letter-spacing: -0.01em;
-  font-weight: 500;
-  color: var(--white);
-}
-
-.protocol-card-copy {
-  margin: 0 0 24px;
+.text-action-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 0;
+  border: none;
+  background: none;
   font-size: 15px;
-  line-height: 1.58;
-  color: rgba(255, 255, 255, 0.86);
+  font-weight: 600;
+  color: var(--denim);
+  cursor: pointer;
+  transition: color 0.16s var(--ease);
 }
 
-.protocol-card-phone {
-  display: block;
-  margin-top: 16px;
-  text-align: center;
+.text-action-link:hover {
+  color: var(--denim-dark);
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 /* ==========================================================================
-   SECTION 6: STRAIGHT ANSWERS / FAQ (Sage Tint + Peony Botanical Edge)
+   SECTION 6: QUESTIONS / FAQ (Sage Tint Surface)
    ========================================================================== */
 .faq-section {
-  position: relative;
-  overflow: hidden;
   background-color: var(--sage-tint);
   padding-block: var(--section-pad-y);
 }
 
-.faq-container {
-  position: relative;
-  z-index: 1;
-}
-
-.faq-peony-ornament {
-  position: absolute;
-  right: -20px;
-  bottom: -24px;
-  width: 240px;
-  height: auto;
-  pointer-events: none;
-  z-index: 0;
-}
-
-.faq-heading {
-  margin-bottom: 36px;
-}
-
-.faq-grid {
+.faq-layout {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
+  grid-template-columns: minmax(220px, 340px) minmax(0, 1fr);
+  gap: 64px;
+  align-items: start;
 }
 
-.faq-card {
-  background-color: var(--white);
-  border-radius: var(--radius);
-  padding: 28px;
+.faq-list {
+  border-top: 1px solid rgba(31, 38, 54, 0.14);
+}
+
+.faq-item {
+  padding-block: 22px;
+  border-bottom: 1px solid rgba(31, 38, 54, 0.14);
 }
 
 .faq-question {
-  margin: 0 0 10px;
-  font-size: 20px;
+  margin: 0 0 8px;
+  font-size: 17px;
   line-height: 1.4;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--ink);
 }
 
 .faq-answer {
   margin: 0;
   font-size: 15px;
-  line-height: 1.58;
+  line-height: 1.6;
   color: var(--ink-muted);
 }
 
 /* ==========================================================================
-   SECTION 7: FINAL CTA BAND (Denim + Flower of Life Corner Lattice)
+   SECTION 7: FINAL CTA BAND (Denim Surface)
    ========================================================================== */
 .final-cta-section {
   position: relative;
@@ -714,7 +897,6 @@ a {
   background-color: var(--denim);
   color: var(--white);
   padding-block: var(--section-pad-y);
-  text-align: center;
 }
 
 .final-cta-section::before {
@@ -726,52 +908,47 @@ a {
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='m2'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m2)'/%3E%3C/svg%3E");
 }
 
-.cta-lattice {
-  position: absolute;
-  width: 220px;
-  height: 220px;
-  pointer-events: none;
-}
-
-.cta-lattice--left {
-  top: -28px;
-  left: -28px;
-}
-
-.cta-lattice--right {
-  bottom: -28px;
-  right: -28px;
-}
-
-.final-cta-inner {
+.final-cta-grid {
   position: relative;
   z-index: 1;
-  max-width: 720px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 64px;
+  align-items: center;
 }
 
 .final-cta-title {
-  margin: 0 0 16px;
-  font-size: 52px;
-  line-height: 1.06;
+  margin: 0;
+  font-size: 40px;
+  line-height: 1.12;
   letter-spacing: -0.02em;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--white);
 }
 
 .final-cta-copy {
-  margin: 0 auto 32px;
-  max-width: 560px;
-  font-size: 18px;
-  line-height: 1.58;
-  color: rgba(255, 255, 255, 0.88);
+  margin: 0 0 22px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.86);
 }
 
-.final-cta-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 16px 20px;
+.final-cta-phone {
+  margin: 14px 0 0;
+  text-align: center;
+  font-size: 13.5px;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.final-cta-phone a {
+  color: var(--white);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.final-cta-phone a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 /* ==========================================================================
@@ -779,13 +956,14 @@ a {
    ========================================================================== */
 .site-footer {
   background-color: var(--white);
-  padding-block: 40px 48px;
+  padding-block: 36px 44px;
+  border-top: 1px solid var(--border-light);
 }
 
 .footer-disclaimer {
-  margin: 0 0 16px;
-  font-size: 13px;
-  line-height: 1.58;
+  margin: 0 0 14px;
+  font-size: 12.5px;
+  line-height: 1.6;
   color: var(--ink-subtle);
 }
 
@@ -794,8 +972,8 @@ a {
   flex-wrap: wrap;
   align-items: center;
   gap: 8px 12px;
-  font-size: 13px;
-  line-height: 1.58;
+  font-size: 12.5px;
+  line-height: 1.5;
   color: var(--ink-subtle);
 }
 
@@ -812,7 +990,7 @@ a {
 }
 
 /* ==========================================================================
-   MODALS (Booking & Legal)
+   MODALS (Booking)
    ========================================================================== */
 .modal-backdrop[hidden] {
   display: none;
@@ -842,10 +1020,6 @@ a {
   box-shadow: 0 24px 60px rgba(31, 38, 54, 0.24);
 }
 
-.modal-dialog--narrow {
-  max-width: 600px;
-}
-
 .modal-close {
   position: absolute;
   top: 20px;
@@ -873,10 +1047,10 @@ a {
 
 .modal-title {
   margin: 0 0 10px;
-  font-size: 30px;
+  font-size: 28px;
   line-height: 1.18;
-  letter-spacing: -0.01em;
-  font-weight: 500;
+  letter-spacing: -0.015em;
+  font-weight: 600;
   color: var(--ink);
   padding-right: 36px;
 }
@@ -1026,35 +1200,11 @@ a {
   color: var(--ink-muted);
 }
 
-.success-next-steps li+li {
+.success-next-steps li + li {
   margin-top: 6px;
 }
 
-/* Legal Modal */
-.legal-body {
-  font-size: 15px;
-  line-height: 1.58;
-  color: var(--ink-muted);
-  margin-bottom: 24px;
-}
-
-.legal-body h3 {
-  margin: 18px 0 6px;
-  font-size: 16px;
-  font-weight: 600;
-  color: var(--ink);
-}
-
-.legal-body p {
-  margin: 0 0 12px;
-}
-
-.legal-footer-btn {
-  display: flex;
-  justify-content: flex-end;
-}
-
-/* Subtle Scroll Reveal (respects reduced motion) */
+/* Subtle Scroll Reveal */
 .reveal {
   opacity: 0;
   transform: translateY(14px);
@@ -1083,87 +1233,63 @@ a {
    ========================================================================== */
 @media (max-width: 1120px) {
   .container {
-    padding-inline: 40px;
+    padding-inline: 36px;
   }
 
-  .hero-content-col {
-    padding: 56px 40px;
+  .header-nav {
+    gap: 18px;
   }
 
   .hero-title {
-    font-size: 48px;
+    font-size: 42px;
   }
 
-  .room-grid {
-    grid-template-columns: 240px 1fr 1fr;
-    gap: 24px;
+  .hero-container,
+  .how-grid,
+  .physician-grid,
+  .eligibility-grid,
+  .faq-layout,
+  .final-cta-grid {
+    gap: 40px;
   }
 
-  .protocol-layout {
-    grid-template-columns: minmax(0, 1fr) 310px;
-    gap: 36px;
-  }
-
-  .protocol-step {
-    grid-template-columns: 44px minmax(150px, 190px) minmax(0, 1fr);
-    gap: 12px 16px;
+  .protocol-diagram-card {
+    padding: 28px;
+    gap: 28px;
   }
 }
 
 @media (max-width: 900px) {
-  .hero-grid {
-    grid-template-columns: 1fr;
-    min-height: auto;
+  .header-nav-link {
+    display: none;
   }
 
-  .hero-content-col {
-    justify-content: flex-start;
-    padding: 48px 40px;
-  }
-
-  .hero-content-inner {
-    max-width: 600px;
-  }
-
-  .hero-media-col {
-    padding-top: 24px;
-  }
-
-  .hero-photo {
-    width: min(100%, 420px);
-    height: auto;
-    max-height: none;
-  }
-
-  .consult-grid {
-    grid-template-columns: 1fr;
-    gap: 14px;
-  }
-
-  .stands-cards,
-  .faq-grid {
-    grid-template-columns: 1fr;
-    gap: 16px;
-  }
-
-  .room-grid {
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
-
-  .protocol-layout {
+  .hero-container,
+  .how-grid,
+  .protocol-diagram-card,
+  .physician-grid,
+  .eligibility-grid,
+  .next-steps-grid,
+  .faq-layout,
+  .final-cta-grid {
     grid-template-columns: 1fr;
     gap: 32px;
   }
 
-  .protocol-cta-card {
-    position: static;
+  .hero-section {
+    padding-block: 48px 56px;
+  }
+
+  .hero-card {
+    max-width: 480px;
+  }
+
+  .physician-photo-wrap {
+    max-width: 400px;
   }
 }
 
 @media (max-width: 700px) {
-
-  /* Brand Guideline 03 & Page 2 Mobile Layout: 20px margins, 64px section padding, 38px display mobile */
   .container {
     padding-inline: var(--gutter-mobile);
   }
@@ -1172,34 +1298,26 @@ a {
     min-height: 64px;
   }
 
-  /* Match Page 2 mobile header: logo left, phone right */
+  .brand-logo-img {
+    width: 132px;
+  }
+
   .header-cta {
     display: none;
   }
 
-  .brand-logo-img {
-    width: 140px;
-    height: auto;
-  }
-
-  .hero-content-col {
-    padding: 40px var(--gutter-mobile) 44px;
-  }
-
   .hero-title {
-    font-size: 38px;
-    line-height: 1.08;
-    letter-spacing: -0.02em;
+    font-size: 34px;
+    line-height: 1.1;
   }
 
-  .hero-lead {
-    font-size: 16px;
+  .hero-subhead {
+    font-size: 17px;
   }
 
   .hero-cta-group {
     flex-direction: column;
-    align-items: flex-start;
-    gap: 14px;
+    align-items: stretch;
   }
 
   .hero-cta-group .btn {
@@ -1207,82 +1325,37 @@ a {
     text-align: center;
   }
 
-  .hero-media-col {
-    padding-top: 0;
-  }
-
-  .hero-photo {
-    width: 100%;
-    height: auto;
-    object-fit: cover;
-  }
-
-  .room-figure:first-of-type .room-photo-wrap {
-    aspect-ratio: 350 / 268;
-  }
-
-  .consult-section {
-    padding-block: 44px;
-  }
-
-  .stands-section,
-  .room-section,
-  .protocol-section,
+  .how-section,
+  .physician-section,
+  .eligibility-section,
+  .next-steps-section,
   .faq-section,
   .final-cta-section {
     padding-block: var(--section-pad-y-mobile);
   }
 
-  .stands-header {
-    text-align: left;
-    margin-bottom: 32px;
-  }
-
-  .section-heading {
-    font-size: 32px;
-  }
-
-  .protocol-heading {
-    margin-bottom: 28px;
-  }
-
-  .protocol-step {
-    grid-template-columns: 1fr;
-    gap: 6px;
-    padding-block: 22px;
-  }
-
-  .step-num {
-    font-size: 26px;
-  }
-
-  .protocol-cta-card {
-    padding: 28px 20px;
-  }
-
-  .faq-peony-ornament {
-    width: 170px;
-    right: -28px;
-    bottom: -24px;
-    opacity: 0.45;
-  }
-
+  .section-heading,
   .final-cta-title {
-    font-size: 36px;
-    line-height: 1.1;
+    font-size: 30px;
   }
 
-  .final-cta-actions {
-    flex-direction: column;
+  .glossary-row {
+    grid-template-columns: 128px minmax(0, 1fr);
+    gap: 12px;
   }
 
-  .final-cta-actions .btn {
-    width: 100%;
+  .protocol-diagram-card {
+    margin-top: 36px;
+    padding: 22px 18px;
   }
 
-  .cta-lattice {
-    width: 150px;
-    height: 150px;
+  .physician-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .eligibility-card,
+  .next-step-card {
+    padding: 22px 20px;
   }
 
   .modal-dialog {

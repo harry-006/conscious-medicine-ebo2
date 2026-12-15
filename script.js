@@ -307,7 +307,7 @@
      Subtle Scroll Reveal Animations
      ------------------------------------------------------------------------ */
   const revealTargets = document.querySelectorAll(
-    '.definition-card, .room-figure, .protocol-step, .protocol-cta-card, .faq-card'
+    '.session-step, .protocol-diagram-card, .team-mini-card, .eligibility-card, .next-step-card, .faq-item'
   );
 
   if (
