@@ -75,6 +75,36 @@
   const attribution = captureAttribution();
 
   /* ------------------------------------------------------------------------
+     Mobile Navigation Drawer
+     ------------------------------------------------------------------------ */
+  const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+  const mobileNavDrawer = document.getElementById('mobile-nav-drawer');
+
+  function setMobileMenuOpen(isOpen) {
+    if (!mobileMenuToggle || !mobileNavDrawer) return;
+    mobileMenuToggle.setAttribute('aria-expanded', String(isOpen));
+    mobileMenuToggle.classList.toggle('is-open', isOpen);
+    mobileNavDrawer.hidden = !isOpen;
+  }
+
+  if (mobileMenuToggle && mobileNavDrawer) {
+    mobileMenuToggle.addEventListener('click', () => {
+      const expanded = mobileMenuToggle.getAttribute('aria-expanded') === 'true';
+      setMobileMenuOpen(!expanded);
+    });
+
+    document.querySelectorAll('[data-close-mobile-nav]').forEach((el) => {
+      el.addEventListener('click', () => setMobileMenuOpen(false));
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 900) {
+        setMobileMenuOpen(false);
+      }
+    });
+  }
+
+  /* ------------------------------------------------------------------------
      Modal Management (Booking)
      ------------------------------------------------------------------------ */
   const bookingModal = document.getElementById('booking-modal');
@@ -156,6 +186,7 @@
 
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') {
+      setMobileMenuOpen(false);
       closeAllModals();
     }
   });

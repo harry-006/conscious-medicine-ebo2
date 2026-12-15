@@ -9,6 +9,7 @@
   --denim: #2E5590;
   --denim-dark: #234374;
   --denim-card: #24467A;
+  --diagram-blue: #264F9E;
   --sage: #546E57;
   --sage-tint: #E3E9DF;
   --peony: #B23A5E;
@@ -30,9 +31,10 @@
 
   /* Radii & Spacing */
   --radius: 4px;
-  --container-max: 1180px;
-  --section-pad-y: 88px;
-  --section-pad-y-mobile: 56px;
+  --radius-card: 6px;
+  --container-max: 1200px;
+  --section-pad-y: 84px;
+  --section-pad-y-mobile: 52px;
   --gutter-desktop: 64px;
   --gutter-mobile: 20px;
 
@@ -49,12 +51,15 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 body {
   margin: 0;
+  overflow-x: clip;
   font-family: var(--font-sans);
   font-size: 16px;
   line-height: 1.58;
@@ -137,7 +142,7 @@ a {
 }
 
 .kicker--hero {
-  color: rgba(255, 255, 255, 0.72);
+  color: rgba(255, 255, 255, 0.74);
 }
 
 .kicker--muted {
@@ -149,12 +154,12 @@ a {
 }
 
 .kicker--sage-light {
-  color: rgba(255, 255, 255, 0.72);
+  color: rgba(255, 255, 255, 0.74);
 }
 
 .section-heading {
   margin: 0;
-  font-size: 38px;
+  font-size: clamp(28px, 3.2vw, 38px);
   line-height: 1.14;
   letter-spacing: -0.02em;
   font-weight: 600;
@@ -174,11 +179,12 @@ a {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 13px 22px;
+  min-height: 46px;
+  padding: 12px 22px;
   border-radius: var(--radius);
   border: 1px solid transparent;
   font-size: 15px;
-  line-height: 1.4;
+  line-height: 1.35;
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
@@ -214,13 +220,13 @@ a {
 
 .btn-outline-light {
   background-color: rgba(255, 255, 255, 0.06);
-  border-color: rgba(255, 255, 255, 0.32);
+  border-color: rgba(255, 255, 255, 0.34);
   color: var(--white);
 }
 
 .btn-outline-light:hover {
   background-color: rgba(255, 255, 255, 0.14);
-  border-color: rgba(255, 255, 255, 0.52);
+  border-color: rgba(255, 255, 255, 0.54);
 }
 
 .btn-block {
@@ -228,7 +234,7 @@ a {
 }
 
 /* ==========================================================================
-   HEADER
+   HEADER & MOBILE DRAWER
    ========================================================================== */
 .site-header {
   position: sticky;
@@ -243,7 +249,7 @@ a {
   align-items: center;
   justify-content: space-between;
   min-height: 72px;
-  gap: 24px;
+  gap: 20px;
 }
 
 .brand-logo {
@@ -285,6 +291,7 @@ a {
   color: var(--ink);
   text-decoration: none;
   white-space: nowrap;
+  padding-block: 6px;
 }
 
 .header-phone:hover {
@@ -292,9 +299,78 @@ a {
 }
 
 .header-cta {
-  padding: 10px 18px;
+  min-height: 40px;
+  padding: 9px 18px;
   font-size: 14px;
   white-space: nowrap;
+}
+
+.mobile-menu-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius);
+  background-color: var(--white);
+  color: var(--ink);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.16s var(--ease), border-color 0.16s var(--ease);
+}
+
+.mobile-menu-btn:hover {
+  background-color: var(--stone-soft);
+}
+
+.mobile-menu-btn .menu-icon-close {
+  display: none;
+}
+
+.mobile-menu-btn.is-open .menu-icon-open {
+  display: none;
+}
+
+.mobile-menu-btn.is-open .menu-icon-close {
+  display: block;
+}
+
+.mobile-nav-drawer[hidden] {
+  display: none;
+}
+
+.mobile-nav-drawer {
+  background-color: var(--white);
+  border-top: 1px solid var(--border-light);
+  box-shadow: 0 14px 28px rgba(31, 38, 54, 0.08);
+}
+
+.mobile-nav-inner {
+  display: flex;
+  flex-direction: column;
+  padding-block: 8px 20px;
+}
+
+.mobile-nav-link {
+  display: flex;
+  align-items: center;
+  min-height: 46px;
+  padding-block: 10px;
+  border-bottom: 1px solid var(--border-light);
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.mobile-nav-link:hover {
+  color: var(--denim);
+}
+
+.mobile-nav-cta {
+  margin-top: 16px;
 }
 
 /* ==========================================================================
@@ -304,7 +380,7 @@ a {
   position: relative;
   background-color: var(--denim);
   color: var(--white);
-  padding-block: 68px 76px;
+  padding-block: 64px 72px;
   overflow: hidden;
 }
 
@@ -328,7 +404,7 @@ a {
 
 .hero-title {
   margin: 0 0 18px;
-  font-size: 50px;
+  font-size: clamp(32px, 4.2vw, 50px);
   line-height: 1.08;
   letter-spacing: -0.022em;
   font-weight: 600;
@@ -337,7 +413,7 @@ a {
 
 .hero-subhead {
   margin: 0 0 12px;
-  font-size: 19px;
+  font-size: clamp(17px, 1.6vw, 19px);
   line-height: 1.45;
   font-weight: 500;
   color: rgba(255, 255, 255, 0.96);
@@ -348,7 +424,7 @@ a {
   max-width: 520px;
   font-size: 16px;
   line-height: 1.6;
-  color: rgba(255, 255, 255, 0.82);
+  color: rgba(255, 255, 255, 0.84);
 }
 
 .hero-cta-group {
@@ -363,22 +439,22 @@ a {
   margin: 0;
   font-size: 13px;
   line-height: 1.5;
-  color: rgba(255, 255, 255, 0.72);
+  color: rgba(255, 255, 255, 0.74);
 }
 
 /* Hero Treatment Card */
 .hero-card {
   background-color: var(--denim-card);
   border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: var(--radius);
-  overflow: hidden;
+  border-radius: var(--radius-card);
+  padding: 12px 12px 16px;
   box-shadow: 0 18px 44px rgba(16, 33, 62, 0.24);
 }
 
 .hero-card-media {
-  background-color: #E7E6E2;
   aspect-ratio: 536 / 411;
   overflow: hidden;
+  border-radius: var(--radius);
 }
 
 .hero-card-img {
@@ -389,16 +465,16 @@ a {
 }
 
 .hero-card-footer {
-  padding: 16px 20px 18px;
+  padding: 14px 6px 2px;
 }
 
 .hero-card-label {
   margin: 0 0 12px;
-  padding-bottom: 12px;
+  padding-bottom: 10px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.14);
   font-size: 12.5px;
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.75);
+  color: rgba(255, 255, 255, 0.78);
 }
 
 .hero-card-doctor {
@@ -410,11 +486,9 @@ a {
 .hero-doctor-avatar {
   width: 42px;
   height: 42px;
-  border-radius: 50%;
+  border-radius: var(--radius);
   object-fit: cover;
   object-position: center top;
-  background-color: #E7E6E2;
-  border: 1px solid rgba(255, 255, 255, 0.24);
   flex-shrink: 0;
 }
 
@@ -467,7 +541,7 @@ a {
 
 .glossary-row {
   display: grid;
-  grid-template-columns: 152px minmax(0, 1fr);
+  grid-template-columns: 148px minmax(0, 1fr);
   gap: 16px;
   padding-block: 11px;
   border-bottom: 1px solid var(--border-light);
@@ -546,7 +620,7 @@ a {
   margin-top: 56px;
   background-color: var(--stone);
   border: 1px solid var(--border-stone);
-  border-radius: var(--radius);
+  border-radius: var(--radius-card);
   padding: 36px 40px;
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.85fr);
@@ -593,7 +667,7 @@ a {
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  background-color: var(--denim);
+  background-color: var(--diagram-blue);
   color: var(--white);
   font-size: 11.5px;
   font-weight: 700;
@@ -629,16 +703,14 @@ a {
 }
 
 .physician-photo-wrap {
-  border-radius: var(--radius);
-  overflow: hidden;
-  background-color: #E7E6E2;
-  border: 1px solid var(--border-stone);
+  display: flex;
+  justify-content: center;
 }
 
 .physician-photo {
   width: 100%;
   height: auto;
-  aspect-ratio: 480 / 560;
+  display: block;
   object-fit: cover;
   object-position: center top;
 }
@@ -661,7 +733,7 @@ a {
 .team-mini-card {
   background-color: var(--white);
   border: 1px solid var(--border-stone);
-  border-radius: var(--radius);
+  border-radius: var(--radius-card);
   padding: 18px 20px;
 }
 
@@ -705,7 +777,7 @@ a {
   margin: 0;
   font-size: 17px;
   line-height: 1.5;
-  color: rgba(255, 255, 255, 0.85);
+  color: rgba(255, 255, 255, 0.86);
 }
 
 .eligibility-cards {
@@ -717,7 +789,7 @@ a {
 .eligibility-card {
   background-color: var(--white);
   color: var(--ink);
-  border-radius: var(--radius);
+  border-radius: var(--radius-card);
   padding: 26px 28px;
 }
 
@@ -742,7 +814,7 @@ a {
 }
 
 .eligibility-list li + li {
-  margin-top: 2px;
+  margin-top: 4px;
 }
 
 .eligibility-card-copy {
@@ -768,13 +840,13 @@ a {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
-  margin-bottom: 28px;
+  margin-bottom: 24px;
 }
 
 .next-step-card {
   background-color: var(--stone-soft);
   border: 1px solid var(--border-stone);
-  border-radius: var(--radius);
+  border-radius: var(--radius-card);
   padding: 28px;
 }
 
@@ -782,9 +854,9 @@ a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 64px;
-  height: 52px;
-  padding: 6px;
+  width: 60px;
+  height: 48px;
+  padding: 5px;
   border-radius: var(--radius);
   background-color: var(--white);
   border: 1px solid var(--border-stone);
@@ -833,7 +905,8 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 4px 0;
+  min-height: 44px;
+  padding: 8px 0;
   border: none;
   background: none;
   font-size: 15px;
@@ -919,7 +992,7 @@ a {
 
 .final-cta-title {
   margin: 0;
-  font-size: 40px;
+  font-size: clamp(28px, 3.4vw, 40px);
   line-height: 1.12;
   letter-spacing: -0.02em;
   font-weight: 600;
@@ -934,13 +1007,15 @@ a {
 }
 
 .final-cta-phone {
-  margin: 14px 0 0;
+  margin: 12px 0 0;
   text-align: center;
-  font-size: 13.5px;
-  color: rgba(255, 255, 255, 0.78);
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.8);
 }
 
 .final-cta-phone a {
+  display: inline-block;
+  padding: 6px 4px;
   color: var(--white);
   font-weight: 600;
   text-decoration: none;
@@ -981,6 +1056,7 @@ a {
   color: var(--ink);
   font-weight: 500;
   text-decoration: none;
+  padding-block: 4px;
 }
 
 .footer-link:hover {
@@ -1015,20 +1091,20 @@ a {
   max-height: calc(100vh - 40px);
   overflow-y: auto;
   background-color: var(--white);
-  border-radius: var(--radius);
+  border-radius: var(--radius-card);
   padding: 36px 32px;
   box-shadow: 0 24px 60px rgba(31, 38, 54, 0.24);
 }
 
 .modal-close {
   position: absolute;
-  top: 20px;
-  right: 20px;
+  top: 16px;
+  right: 16px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
   border: 1px solid var(--border-light);
   border-radius: var(--radius);
   background: var(--white);
@@ -1052,7 +1128,7 @@ a {
   letter-spacing: -0.015em;
   font-weight: 600;
   color: var(--ink);
-  padding-right: 36px;
+  padding-right: 40px;
 }
 
 .modal-subtitle {
@@ -1094,8 +1170,8 @@ a {
   border: 1px solid var(--border-stone);
   border-radius: var(--radius);
   background-color: var(--white);
-  font-size: 15px;
-  line-height: 1.5;
+  font-size: 16px;
+  line-height: 1.45;
   color: var(--ink);
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
@@ -1135,9 +1211,9 @@ a {
 }
 
 .checkbox-label input[type="checkbox"] {
-  margin-top: 3px;
-  width: 16px;
-  height: 16px;
+  margin-top: 2px;
+  width: 18px;
+  height: 18px;
   accent-color: var(--denim);
   flex-shrink: 0;
 }
@@ -1149,7 +1225,7 @@ a {
 .form-alt-call {
   margin: 12px 0 0;
   text-align: center;
-  font-size: 13px;
+  font-size: 13.5px;
   color: var(--ink-subtle);
 }
 
@@ -1240,10 +1316,6 @@ a {
     gap: 18px;
   }
 
-  .hero-title {
-    font-size: 42px;
-  }
-
   .hero-container,
   .how-grid,
   .physician-grid,
@@ -1260,8 +1332,20 @@ a {
 }
 
 @media (max-width: 900px) {
+  html {
+    scroll-padding-top: 72px;
+  }
+
+  .header-nav {
+    gap: 14px;
+  }
+
   .header-nav-link {
     display: none;
+  }
+
+  .mobile-menu-btn {
+    display: inline-flex;
   }
 
   .hero-container,
@@ -1277,7 +1361,7 @@ a {
   }
 
   .hero-section {
-    padding-block: 48px 56px;
+    padding-block: 44px 52px;
   }
 
   .hero-card {
@@ -1285,7 +1369,8 @@ a {
   }
 
   .physician-photo-wrap {
-    max-width: 400px;
+    max-width: 380px;
+    justify-content: flex-start;
   }
 }
 
@@ -1296,33 +1381,52 @@ a {
 
   .header-inner {
     min-height: 64px;
+    gap: 12px;
   }
 
   .brand-logo-img {
-    width: 132px;
+    width: 130px;
   }
 
   .header-cta {
     display: none;
   }
 
-  .hero-title {
-    font-size: 34px;
-    line-height: 1.1;
+  .header-phone {
+    font-size: 13.5px;
   }
 
-  .hero-subhead {
-    font-size: 17px;
+  .hero-section {
+    padding-block: 36px 44px;
+  }
+
+  .hero-container {
+    gap: 28px;
+  }
+
+  .hero-lead {
+    font-size: 15.5px;
+    margin-bottom: 24px;
   }
 
   .hero-cta-group {
     flex-direction: column;
     align-items: stretch;
+    gap: 10px;
   }
 
   .hero-cta-group .btn {
     width: 100%;
     text-align: center;
+  }
+
+  .hero-card {
+    max-width: 100%;
+    padding: 10px 10px 14px;
+  }
+
+  .hero-card-footer {
+    padding: 12px 4px 2px;
   }
 
   .how-section,
@@ -1334,35 +1438,91 @@ a {
     padding-block: var(--section-pad-y-mobile);
   }
 
-  .section-heading,
-  .final-cta-title {
-    font-size: 30px;
+  .how-grid,
+  .physician-grid,
+  .eligibility-grid,
+  .next-steps-grid,
+  .faq-layout,
+  .final-cta-grid {
+    gap: 28px;
   }
 
   .glossary-row {
-    grid-template-columns: 128px minmax(0, 1fr);
+    grid-template-columns: 136px minmax(0, 1fr);
     gap: 12px;
+    font-size: 13.5px;
+  }
+
+  .session-step {
+    grid-template-columns: 36px minmax(0, 1fr);
+    gap: 14px;
+    padding-block: 16px;
+  }
+
+  .session-step-num {
+    font-size: 20px;
   }
 
   .protocol-diagram-card {
-    margin-top: 36px;
-    padding: 22px 18px;
+    margin-top: 32px;
+    padding: 20px 16px;
+    gap: 22px;
   }
 
-  .physician-cards {
-    grid-template-columns: 1fr;
+  .diagram-legend .kicker {
+    margin-bottom: 12px;
+  }
+
+  .diagram-list {
+    gap: 10px;
+  }
+
+  .physician-photo-wrap {
+    max-width: 340px;
+  }
+
+  .next-steps-heading {
+    margin-bottom: 24px;
+  }
+
+  .next-steps-grid {
+    gap: 16px;
+    margin-bottom: 20px;
   }
 
   .eligibility-card,
   .next-step-card {
-    padding: 22px 20px;
+    padding: 22px 18px;
+  }
+
+  .faq-item {
+    padding-block: 18px;
+  }
+
+  .site-footer {
+    padding-block: 28px 36px;
+  }
+
+  .modal-backdrop {
+    padding: 12px;
   }
 
   .modal-dialog {
-    padding: 28px 20px;
+    max-height: calc(100vh - 24px);
+    padding: 24px 18px;
+  }
+
+  .modal-title {
+    font-size: 24px;
   }
 
   .form-row-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .physician-cards {
     grid-template-columns: 1fr;
   }
 }
